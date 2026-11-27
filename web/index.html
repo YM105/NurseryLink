@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The website is a static Amazon S3 bucket, so its security policy is set here. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' http://localhost:4566; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>NurseryLink</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/config.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">NurseryLink</div>
+    <nav id="tabs" class="tabs" hidden></nav>
+    <div id="who" class="who" hidden>
+      <span id="whoName"></span>
+      <span id="whoRole" class="badge"></span>
+      <button id="logoutBtn" class="btn ghost" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Login and register (shared login hosted by S1) -->
+    <section id="authView" class="auth" hidden>
+      <div class="card narrow">
+        <div class="auth-switch">
+          <button type="button" class="tab active" data-auth="login">Log in</button>
+          <button type="button" class="tab" data-auth="register">Register (parents)</button>
+        </div>
+
+        <form id="loginForm" class="form" autocomplete="on">
+          <label>Email <input name="email" type="email" required maxlength="254" autocomplete="username"></label>
+          <label>Password <input name="password" type="password" required maxlength="128" autocomplete="current-password"></label>
+          <div class="turnstile" id="loginTurnstile"></div>
+          <button class="btn" type="submit">Log in</button>
+        </form>
+
+        <form id="registerForm" class="form" hidden autocomplete="on">
+          <label>Full name <input name="name" required minlength="2" maxlength="80"></label>
+          <label>Email <input name="email" type="email" required maxlength="254" autocomplete="username"></label>
+          <label>Mobile (11 digits) <input name="phone" required pattern="01[0-9]{9}" maxlength="11"></label>
+          <label>Password <input name="password" type="password" required minlength="10" maxlength="128" autocomplete="new-password">
+            <small>At least 10 characters with upper case, lower case and a number.</small></label>
+          <label>Child code (from the nursery) <input name="childCode" required pattern="[A-Za-z0-9]{6}" maxlength="6"></label>
+          <div class="turnstile" id="registerTurnstile"></div>
+          <button class="btn" type="submit">Create account</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- The three services' pages are rendered here after login -->
+    <section id="appView" hidden></section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
