@@ -123,7 +123,7 @@ StyleCopReport.xml
 *.tlog
 *.vspscc
 *.vssscc
-.builds
+.buil
 *.pidb
 *.svclog
 *.scc
@@ -214,7 +214,7 @@ publish/
 *.[Pp]ublish.xml
 *.azurePubxml
 # Note: Comment the next line if you want to checkin your web deploy settings,
-# but database connection strings (with potential passwords) will be unencrypted
+# but database connection strings (with potential passwor) will be unencrypted
 *.pubxml
 *.publishproj
 
@@ -322,8 +322,8 @@ node_modules/
 *.vbw
 
 # Visual Studio 6 workspace and project file (working project files containing files to include in project)
-*.dsw
-*.dsp
+*.w
+*.p
 
 # Visual Studio LightSwitch build output
 **/*.HTMLClient/GeneratedArtifacts
@@ -424,3 +424,7 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+.DS_Store
+Thumbs.db
+.vercel/
