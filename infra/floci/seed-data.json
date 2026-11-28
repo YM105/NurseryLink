@@ -1,0 +1,25 @@
+{
+  "_note": "Demo data created by seed.mjs: classes, their teachers (Cognito group Teachers) and children. Parents are NOT seeded: they register in the app with a child code printed by the deploy. All names are fictional; edit freely before deploying.",
+  "classes": [
+    {
+      "name": "Sunflowers",
+      "teacher": { "name": "Salma Adel", "email": "salma.teacher@nurserylink.test", "phone": "01000000001" },
+      "children": [
+        { "name": "Ali Hassan", "dateOfBirth": "2022-03-14" },
+        { "name": "Mariam Youssef", "dateOfBirth": "2022-07-02" },
+        { "name": "Omar Khaled", "dateOfBirth": "2021-11-20" },
+        { "name": "Laila Samir", "dateOfBirth": "2022-01-09" }
+      ]
+    },
+    {
+      "name": "Butterflies",
+      "teacher": { "name": "Karim Nabil", "email": "karim.teacher@nurserylink.test", "phone": "01000000002" },
+      "children": [
+        { "name": "Nour Ahmed", "dateOfBirth": "2021-09-30" },
+        { "name": "Youssef Tarek", "dateOfBirth": "2022-05-18" },
+        { "name": "Hana Mostafa", "dateOfBirth": "2021-12-05" },
+        { "name": "Adam Fathy", "dateOfBirth": "2022-02-27" }
+      ]
+    }
+  ]
+}

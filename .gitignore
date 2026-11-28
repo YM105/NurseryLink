@@ -428,3 +428,10 @@ FodyWeavers.xsd
 .DS_Store
 Thumbs.db
 .vercel/
+.idea/
+web/js/config.js
+infra/floci/dist/
+*.zip
+infra/floci/.generated/
+.env.*
+!.env.example

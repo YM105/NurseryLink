@@ -1,0 +1,43 @@
+# NurseryLink on Floci 2.5.0 (stable release of the local AWS emulator, in Docker).
+# Start: docker compose up -d   (deploy.sh does this for you)
+#
+# * Port 4566 is bound to 127.0.0.1 only: Floci's control port is never reachable
+#   from the network (threat C1).
+# * The Docker socket lets Floci start real Lambda and Valkey containers.
+# * Lambda containers join the "nurserynet" network and reach Floci at
+#   localhost.floci.io (network alias + Floci's embedded DNS), including the
+#   internal load balancers (*.elb.localhost.floci.io) and the cache.
+# * hybrid storage keeps every resource after a restart.
+services:
+  floci:
+    image: floci/floci:2.5.0   # the stable release (pinned so every run uses the same Floci)
+    container_name: floci
+    user: root
+    ports:
+      - "127.0.0.1:4566:4566"
+
+    security_opt:
+      - label=disable
+      
+    environment:
+      FLOCI_STORAGE_MODE: hybrid
+      FLOCI_SERVICES_DOCKER_NETWORK: nurserynet
+      FLOCI_SERVICES_LAMBDA_DOCKER_NETWORK: nurserynet
+      # Least privilege is really checked (IAM policies are enforced).
+      FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED: "${FLOCI_IAM_ENFORCEMENT:-true}"
+      # Fail the deploy instead of silently skipping a resource type Floci cannot create.
+      FLOCI_SERVICES_CLOUDFORMATION_ALLOW_STUB_UNSUPPORTED_RESOURCE_TYPES: "false"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - flocidata:/app/data
+    networks:
+      nurserynet:
+        aliases:
+          - localhost.floci.io
+
+networks:
+  nurserynet:
+    name: nurserynet
+
+volumes:
+  flocidata:
